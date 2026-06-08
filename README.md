@@ -8,17 +8,6 @@ An enterprise-grade, highly containerized High-Performance Computing (HPC) frame
 
 Traditional alignment methodologies (e.g., RLHF, DPO) rely on post-hoc probabilistic tuning. This architecture introduces **Representation Engineering**, leveraging dynamic forward-hook injections directly into the Transformer's residual stream to mathematically enforce honest and safe latent representations during the pre-training phase.
 
-## Distributed Architectural Modules
-
-### 1. Activation Steering (`src/distributed_alignment/alignment/activation_steerer.py`)
-Intercepts the hidden states within the custom attention mechanism. By dynamically projecting calculated "steering vectors" into the residual stream, the model is mathematically pushed away from deceptive or misaligned regions of the latent space during both pre-training and inference.
-
-### 2. Mechanistic Interpretability Analyzer (`src/distributed_alignment/interpretability/attention_analyzer.py`)
-A real-time diagnostic framework that continuously computes the Shannon entropy of attention distributions across the computing cluster. This identifies the emergence of induction heads and maps potential deceptive alignment circuits before they crystallize in the weights.
-
-### 3. Constitutional Data Filtering (`src/distributed_alignment/data/constitutional_filter.py`)
-A highly parallelized preprocessing pipeline. Prior to ingestion, a proxy reward model evaluates the token distribution of the corpus, mathematically dropping subsets that violate the alignment constraints defined by the enterprise constitution.
-
 ## System Topology
 
 ```mermaid
@@ -46,16 +35,21 @@ docker-compose build
 docker-compose up -d
 ```
 
-### Local Module Orchestration
-The primary entrypoint facilitates the execution of individual alignment verification modules:
+### The 8-Section Alignment Orchestrator (`main.py`)
+The primary entrypoint is a massive command-line tool that facilitates the orchestration of the entire High-Performance Computing distributed pipeline. Execute everything at once via:
 ```bash
 python src/distributed_alignment/main.py --run_all
 ```
 
 **Individual Execution Modules:**
-- `--launch_constitutional_filter`: Execute the HPC Data Scrubbing Pipeline.
-- `--run_activation_steering`: Execute the Representation Engineering Latent Injection.
-- `--execute_mechanistic_analysis`: Audit the Attention Entropy for Deceptive Circuits.
+1. `--initiate_deepspeed_cluster`: Initialize the multi-node MPI topology.
+2. `--launch_constitutional_filter`: Execute the HPC Data Scrubbing Pipeline.
+3. `--audit_gradient_clipping`: Verify gradient bounds during adversarial training to prevent exploding gradients.
+4. `--run_activation_steering`: Execute the Representation Engineering Latent Injection.
+5. `--execute_mechanistic_analysis`: Audit the Attention Entropy for Deceptive Circuits.
+6. `--run_latent_adversarial_attack`: Red-team the residual stream directly via adversarial injections.
+7. `--generate_interpretability_report`: Compile diagnostic logs into a centralized output.
+8. `--deploy_safety_checkpoint`: Cryptographically secure and package the aligned weights.
 
 ## Alignment Philosophy
 The next frontier of AI Safety is not behavioral fine-tuning, but mechanistic guarantees. By integrating Activation Steering and Interpretability diagnostics directly into a distributed, containerized pre-training orchestrator, this framework provides a verifiable foundation for inherently aligned artificial intelligence.
