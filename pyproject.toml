@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distributed_alignment"
+version = "1.0.0"
+description = "Enterprise distributed LLM pre-training architecture featuring Mechanistic Interpretability and Activation Steering."
+authors = [{ name = "Masthan Shaik", email = "masthan@example.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0.0",
+    "deepspeed>=0.10.0",
+    "einops>=0.6.1",
+    "transformer_lens>=1.6.0",
+    "datasets>=2.14.0",
+    "numpy>=1.24.0"
+]
+
+[project.optional-dependencies]
+dev = ["black", "flake8", "pytest"]
