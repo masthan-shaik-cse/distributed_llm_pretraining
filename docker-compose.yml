@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  distributed_orchestrator:
+    build: .
+    volumes:
+      - ./src:/app/src
+    environment:
+      - DISTRIBUTED_NODE_RANK=0
+      - WORLD_SIZE=4
+      - MASTER_ADDR=localhost
+      - MASTER_PORT=29500
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - hpc_network
+
+networks:
+  hpc_network:
+    driver: bridge
